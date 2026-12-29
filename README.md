@@ -1,13 +1,25 @@
-# NeuPAN 真机部署
+# MentorPi-NeuPAN
+
+MentorPi 麦轮小车室内导航 · ROS 2、SLAM 建图与 NeuPAN 真机部署。
+
+先在系统 ROS 2 环境中建图并保存地图，再切换到 NeuPAN 环境启动导航。两阶段共用 [坐标系与话题配置](config/frames.yaml)，切换前请核对地图名、起点和朝向。
+
+| 阶段 | 入口 | 检查项 |
+|---|---|---|
+| 建图 | [slam_mapping.launch.py](launch/slam_mapping.launch.py) | 雷达扫描与底盘坐标系是否对齐 |
+| 保存 | [save_map.sh](save_map.sh) | 地图文件名是否与导航配置一致 |
+| 导航 | [start.sh](start.sh) | 检查里程计及 [NeuPAN ROS 2](neupan/) 依赖 |
+
+`neupan/` 下的两个依赖以 Git 引用保存。启动前确认本地有完整源码，尤其是 `neupan/neupan_ros2/`。
 
 ## 目录结构
 
 ```
-真机部署NeuPAN/
+MentorPi-NeuPAN/
 ├── config/
 │   └── frames.yaml              # 坐标系和话题名配置
-├── urdf/
-│   └── test.urdf                # 机器人 TF 树定义
+├── robot_urdf/
+│   └── mentorpi_mecanum.urdf                # 机器人 TF 树定义
 ├── nodes/
 │   ├── tf_publisher.py           # TF 变换发布（核心节点）
 │   ├── lidar.py                  # 雷达过滤节点
@@ -40,7 +52,7 @@
 | `load_map` | 导航时默认加载的地图名 | `'my_map'` |
 | `save_map` | 建图后默认保存的地图名 | `'my_map'` |
 
-### 2. urdf/test.urdf —— 机器人 TF 树
+### 2. robot_urdf/mentorpi_mecanum.urdf —— 机器人 TF 树
 
 定义机器人关节和坐标系变换。至少需要包含 `base_link` 以及雷达相对于 `base_link` 的安装位置：
 
