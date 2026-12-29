@@ -1,10 +1,6 @@
 # HiwonderCar-NeuPAN · 幻尔小车室内导航
 
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/dabe0751-7034-4145-9969-ccab9f4f0ee1"><img src="docs/neupan.webp" width="800" alt="幻尔 MentorPi 实车画面与 RViz 同屏展示，从激光建图到室内导航"></a>
-</p>
-
-<p align="center"><a href="https://github.com/user-attachments/assets/dabe0751-7034-4145-9969-ccab9f4f0ee1">观看原视频 · 2 分 45 秒 · 30 fps · 含声音</a></p>
+[观看 NeuPAN 建图与导航演示（MP4，约 2 分 45 秒）](https://github.com/user-attachments/assets/dabe0751-7034-4145-9969-ccab9f4f0ee1)
 
 在幻尔 MentorPi 麦轮小车上，用 ROS 2 Humble 和 `slam_toolbox` 建立室内地图，再让 NeuPAN 根据激光扫描和目标位置规划运动。演示将实车画面与 RViz 放在一起，方便对照小车转向、障碍物位置和地图变化。
 
